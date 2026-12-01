@@ -25,6 +25,8 @@
   .sc-cafe     { background:linear-gradient(180deg,#e8b4a0 0%,#f7dcc8 55%,#b87f63 100%); }
   .sc-station  { background:linear-gradient(180deg,#4a5a7d 0%,#8a9cc0 55%,#2e3a55 100%); }
   .sc-wc       { background:linear-gradient(180deg,#9fb6bd 0%,#cfdde0 55%,#7d9299 100%); }
+  .sc-alley    { background:linear-gradient(180deg,#4a3a5e 0%,#8a5a4a 55%,#2e2438 100%); }
+  .sc-festival { background:linear-gradient(180deg,#f7a54d 0%,#f7d98a 50%,#c96f4a 100%); }
 
   #portraitWrap { position:absolute; left:0; right:0; top:0; bottom:27%; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
   #portrait { max-height:100%; max-width:96%; object-fit:contain; filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));
@@ -209,8 +211,6 @@
   <div id="toast"></div>
 </div>
 
-<script>window.__IMG={"agei-laugh.jpg":"assets/agei-laugh.jpg","agei-lookback.jpg":"assets/agei-lookback.jpg","agei-sad.jpg":"assets/agei-sad.jpg","agei-signature.jpg":"assets/agei-signature.jpg","agei-smile.jpg":"assets/agei-smile.jpg","ajian-bitter.jpg":"assets/ajian-bitter.jpg","ajian-laugh.jpg":"assets/ajian-laugh.jpg","ajian-lookback.jpg":"assets/ajian-lookback.jpg","ajian-signature.jpg":"assets/ajian-signature.jpg","ajian-smile.jpg":"assets/ajian-smile.jpg","gaowan-laugh.jpg":"assets/gaowan-laugh.jpg","gaowan-lookback.jpg":"assets/gaowan-lookback.jpg","gaowan-signature.jpg":"assets/gaowan-signature.jpg","gaowan-smile.jpg":"assets/gaowan-smile.jpg","gaowan-teary.jpg":"assets/gaowan-teary.jpg","hangdali-smile.jpg":"assets/hangdali-smile.jpg","jiahao-laugh.jpg":"assets/jiahao-laugh.jpg","jiahao-lookback.jpg":"assets/jiahao-lookback.jpg","jiahao-signature.jpg":"assets/jiahao-signature.jpg","jiahao-smile.jpg":"assets/jiahao-smile.jpg","jiahao-teary.jpg":"assets/jiahao-teary.jpg","jiuge-laugh.jpg":"assets/jiuge-laugh.jpg","jiuge-lookback.jpg":"assets/jiuge-lookback.jpg","jiuge-sad.jpg":"assets/jiuge-sad.jpg","jiuge-signature.jpg":"assets/jiuge-signature.jpg","jiuge-smile.jpg":"assets/jiuge-smile.jpg","likou-cry.jpg":"assets/likou-cry.jpg","likou-laugh.jpg":"assets/likou-laugh.jpg","likou-lookback.jpg":"assets/likou-lookback.jpg","likou-signature.jpg":"assets/likou-signature.jpg","likou-smile.jpg":"assets/likou-smile.jpg","qin-shihuang-laugh.jpg":"assets/qin-shihuang-laugh.jpg","qin-shihuang-lookback.jpg":"assets/qin-shihuang-lookback.jpg","qin-shihuang-sad.jpg":"assets/qin-shihuang-sad.jpg","qin-shihuang-signature.jpg":"assets/qin-shihuang-signature.jpg","qin-shihuang-smile.jpg":"assets/qin-shihuang-smile.jpg","song-ebo-laugh.jpg":"assets/song-ebo-laugh.jpg","song-ebo-lookback.jpg":"assets/song-ebo-lookback.jpg","song-ebo-sad.jpg":"assets/song-ebo-sad.jpg","song-ebo-signature.jpg":"assets/song-ebo-signature.jpg","song-ebo-smile.jpg":"assets/song-ebo-smile.jpg","tangbing-laugh.jpg":"assets/tangbing-laugh.jpg","tangbing-lookback.jpg":"assets/tangbing-lookback.jpg","tangbing-sad.jpg":"assets/tangbing-sad.jpg","tangbing-signature.jpg":"assets/tangbing-signature.jpg","tangbing-smile.jpg":"assets/tangbing-smile.jpg","zizi-laugh.jpg":"assets/zizi-laugh.jpg","zizi-lookback.jpg":"assets/zizi-lookback.jpg","zizi-sad.jpg":"assets/zizi-sad.jpg","zizi-signature.jpg":"assets/zizi-signature.jpg","zizi-smile.jpg":"assets/zizi-smile.jpg","scene-arcade.jpg":"assets/scene-arcade.jpg","scene-cafeteria.jpg":"assets/scene-cafeteria.jpg","scene-classroom.jpg":"assets/scene-classroom.jpg","scene-gate.jpg":"assets/scene-gate.jpg","scene-gym.jpg":"assets/scene-gym.jpg","scene-library.jpg":"assets/scene-library.jpg","scene-riverside.jpg":"assets/scene-riverside.jpg","scene-stairwell.jpg":"assets/scene-stairwell.jpg","scene-terracotta.jpg":"assets/scene-terracotta.jpg","title-art.jpg":"assets/title-art.jpg"};</script>
-<script>window.__AUDIO={"clear-voice.mp3":"assets/clear-voice.mp3"};</script>
 <script>
 /* ================= 角色表 ================= */
 const CHARS = {
@@ -228,6 +228,8 @@ const CHARS = {
   ajian:  { name:'阿健',   color:'#7fb069', pitch:215, speed:26, beepEvery:2, img:'ajian' },
   discipline:{ name:'风纪委员', color:'#4f6f8f', pitch:150, speed:30, beepEvery:2 },
   hang:   { name:'夯大力', color:'#8a6d3b', pitch:140, speed:32, beepEvery:2, img:'hangdali' },
+  xiwen:  { name:'林吸蚊', color:'#d9a441', pitch:330, speed:26, beepEvery:2, img:'xiwen', ext:'png', defPose:'stand' },
+  didi:   { name:'哋哋',   color:'#3f8fd9', pitch:290, speed:24, beepEvery:2, img:'didi',  ext:'png', defPose:'stand' },
 };
 const ROUTES = [
   { key:'song',  open:true }, { key:'qin',   open:true }, { key:'jiuge', open:true },
@@ -310,6 +312,8 @@ const VOICES = {
   likou: { base:120, wander:1.2, dur:0.100, wave:'triangle' },
   ajian: { base:215, wander:2.8, dur:0.060, wave:'square'   },
   hang:  { base:140, wander:1.0, dur:0.080, wave:'square'   },
+  xiwen: { base:330, wander:2.5, dur:0.060, wave:'sine'     },
+  didi:  { base:295, wander:3.2, dur:0.052, wave:'square'   },
   guard: { base:95,  wander:1.0, dur:0.090, wave:'triangle' },
   teacher:{ base:130, wander:1.5, dur:0.080, wave:'triangle' },
   discipline:{ base:150, wander:1.5, dur:0.070, wave:'square' },
@@ -506,18 +510,19 @@ const SCENE_IMG = {
   gym:'scene-gym.jpg', cafeteria:'scene-cafeteria.jpg', stairwell:'scene-stairwell.jpg',
   riverside:'scene-riverside.jpg', arcade:'scene-arcade.jpg',
   terracotta:'scene-terracotta.jpg',
+  alley:'scene-alley.jpg', festival:'scene-festival.jpg',
 };
 function setScene(s){
   const st = $('stage');
   st.className = 'sc-' + s;
   const f = SCENE_IMG[s];
-  st.style.backgroundImage = f ? 'url("' + __IMG[f] + '")' : '';
+  st.style.backgroundImage = f ? 'url("assets/' + f + '")' : '';
 }
 function setPortrait(charKey, pose){
   const img = $('portrait');
   const c = CHARS[charKey];
   if (c && c.img){
-    img.src = __IMG[c.img + '-' + (pose || 'smile') + '.jpg'];
+    img.src = 'assets/' + c.img + '-' + (pose || c.defPose || 'smile') + '.' + (c.ext || 'jpg');
     img.classList.add('on');
   } else img.classList.remove('on');
 }
@@ -649,7 +654,7 @@ function openRoute(){
       const got = ROUTE_META[r.key].endings.filter(id => endings[id]).length;
       status = '已解锁结局 ' + got + '/3';
     }
-    card.innerHTML = '<img src="' + __IMG[c.img + '-smile.jpg'] + '" alt=""><div class="rn">' + c.name + '</div><div class="rs">' + status + '</div>';
+    card.innerHTML = '<img src="assets/' + c.img + '-smile.jpg" alt=""><div class="rn">' + c.name + '</div><div class="rs">' + status + '</div>';
     card.onclick = () => {
       if (!r.open){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); toast('「' + c.name + '」线还没开放，敬请期待'); return; }
       $('routeScreen').classList.remove('on'); routeOpen = false;
@@ -668,7 +673,7 @@ function openRoute(){
    读档直接落到已完成的好结局画面不重播（applySave 在 run 前后置 justLoadedSave）；
    章节直达第三章再打通好结局照常触发。横幅 pointer-events:none，不阻塞按钮；
    音乐开关（bgm.on）关着时不播语音、横幅照常显示；播放被浏览器拦截则静默跳过。 */
-let CLEAR_VOICE_SRC = __AUDIO['clear-voice.mp3'];
+let CLEAR_VOICE_SRC = 'assets/clear-voice.mp3';
 const CLEAR_LINE = '恭喜你成功攻略了，现在你可以截图去找木一领取奖励了';
 const GOOD_ENDING_IDS = new Set(Object.keys(ROUTE_META).map(k => ROUTE_META[k].endings[0]));
 let clearAudioEl = null, clearBannerTimer = null, justLoadedSave = false;
@@ -696,7 +701,7 @@ function showEnding(n){
   $('endTitle').textContent = n.title;
   $('endText').textContent = n.x;
   const ei = $('endImg'), ec = n.c ? CHARS[n.c] : null;
-  if (ec && ec.img){ ei.src = __IMG[ec.img + '-' + (n.p || 'smile') + '.jpg']; ei.classList.add('on'); }
+  if (ec && ec.img){ ei.src = 'assets/' + ec.img + '-' + (n.p || ec.defPose || 'smile') + '.' + (ec.ext || 'jpg'); ei.classList.add('on'); }
   else ei.classList.remove('on');
   $('endScreen').classList.add('on');
   refreshTitleInfo();
@@ -750,6 +755,10 @@ const CHAPTER_DEFS = [
   { id:'sb_ch1', name:'宋屙博线 · 第一章' },
   { id:'sb_ch2', name:'宋屙博线 · 第二章' },
   { id:'sb_ch3', name:'宋屙博线 · 第三章' },
+  { id:'xw_ch1', name:'共通线 · 情报屋与506' },
+  { id:'xw_ch2', name:'共通线 · 凑一队怪胎' },
+  { id:'xw_ch3', name:'共通线 · 文化祭决战' },
+  { id:'xw_ch4', name:'共通线 · 备考' },
   { id:'start',  name:'共通线' },
 ];
 let lastAutoChapter = null;
@@ -931,6 +940,10 @@ const CHAPTERS = [
   { g:'common', label:'jiuge_end', name:'共通线 · 高玩登场',   desc:'活动室的学姐' },
   { g:'common', label:'gwmeet_end',name:'共通线 · 里扣',       desc:'图书馆的文弱书生' },
   { g:'common', label:'likou_end', name:'共通线 · 车站',       desc:'开学第一周的 flag' },
+  { g:'common', label:'xw_ch1',    name:'共通线 · 情报屋与506', desc:'《506 必须出道》其一' },
+  { g:'common', label:'xw_ch2',    name:'共通线 · 凑一队怪胎', desc:'《506 必须出道》其二' },
+  { g:'common', label:'xw_ch3',    name:'共通线 · 文化祭决战', desc:'《506 必须出道》其三' },
+  { g:'common', label:'xw_ch4',    name:'共通线 · 备考',       desc:'时巴码大学' },
   { g:'common', label:'@route',    name:'选人界面',            desc:'这学期，追谁？' },
   { g:'gaowan', label:'gw_ch1', name:'高玩线 · 第一章', desc:'《学姐的玩具》', gw:{ aff:1 } },
   { g:'gaowan', label:'gw_ch2', name:'高玩线 · 第二章', desc:'《接梗特训》', gw:{ aff:3 } },
@@ -1125,7 +1138,7 @@ $('btnEndTitle').addEventListener('click', () => {
   $('titleScreen').classList.add('on'); refreshTitleInfo(); bgmStart('title');
 });
 document.addEventListener('pointerdown', function once(){ ensureAC(); if (!$('titleScreen').classList.contains('on')) return; bgmStart('title'); }, { once:true });
-$('titleArt').src = __IMG['title-art.jpg'];
+$('titleArt').src = 'assets/title-art.jpg';
 refreshTitleInfo();
 updateMusicBtn();
 </script>
@@ -1357,7 +1370,7 @@ const SCRIPT = [
 {t:'say', c:'jiahao', x:'但是。'},
 {t:'say', c:'jiahao', p:'lookback', x:'我嘉豪今天立个flag：这学期，我必须谈上恋爱。'},
 {t:'say', c:'jiahao', p:'lookback', x:'九个人。总有一个，是我的菜。'},
-{t:'route'},
+{t:'jump', to:'xw_ch1'},
 {t:'label', id:'gw_ch1'},
 {t:'scene', s:'activity'},
 {t:'nar', x:'—— 高玩线 · 第一章《学姐的玩具》——'},
@@ -4969,6 +4982,250 @@ const SCRIPT = [
 {t:'nar', x:'他转身走了。那之后，宋屙博把群退了。朋友圈设了三天可见。储物间里那块单板，他托人卖了——卖给了一个刚学滑雪的新生。新生抱着板子，宝贝得不行。嘉豪路过储物间，看见空了的墙角，站了很久。'},
 {t:'nar', x:'冬天过去的时候，有人在雪场看见过宋屙博。他一个人，租的板子，滑得还是那么好。有人喊他，他挥挥手，没过来。嘉豪后来想，他那句话是对的：别在我最烂的时候捡我。可嘉豪想不通的是——他明明，不是来捡他的。他是真的，觉得那个人好。只是这份「觉得好」，被他做成了太多事。事太多了，人，就不见了。'},
 {t:'end', id:'song_bad', c:'song', p:'sad', title:'宋屙博线 · 翻车结局《雪崩》', x:'他把群退了。单板卖给了一个新生。\n「别在我最烂的时候捡我。」\n——有些门，从里面锁上了。'},
+{t:'label', id:'xw_ch1'},
+{t:'scene', s:'alley'},
+{t:'nar', x:'回宿舍的路上，嘉豪抄了条近道——后巷。刚拐进去，就闻到一股霸道的味道。'},
+{t:'nar', x:'后巷尽头的小摊边，蹲着一个女生。她吃得正香，腮帮子鼓鼓的，眼睛都眯起来了。'},
+{t:'say', c:'xiwen', p:'sneak', x:'（再吃最后一块……最后一块。）'},
+{t:'nar', x:'她又夹了一块。所谓的最后一块，已经续了四块了。'},
+{t:'nar', x:'嘉豪没忍住，笑出了声。女生猛地回头——嘴里还叼着一块臭豆腐。'},
+{t:'say', c:'xiwen', p:'caught', x:'……你什么都没看见。'},
+{t:'say', c:'jiahao', x:'我看见了。全看见了。'},
+{t:'say', c:'xiwen', p:'stand', x:'（掏出手机，翻开备忘录，密密麻麻）这上面，有全校一半人的秘密。你说出去一个，我就——'},
+{t:'say', c:'xiwen', p:'smug', x:'我就天天坐你旁边吃臭豆腐。'},
+{t:'say', c:'jiahao', x:'这算威胁？'},
+{t:'say', c:'xiwen', p:'smug', x:'算。你试试。'},
+{t:'nar', x:'她塞给嘉豪一块，说是封口费。'},
+{t:'say', c:'xiwen', p:'stand', x:'吃了，就是同伙。'},
+{t:'say', c:'jiahao', x:'……再来一块。'},
+{t:'say', c:'xiwen', p:'caught', x:'你居然吃得下？！'},
+{t:'nar', x:'「保密同盟」，成立。同盟的第一块砖，是第二块臭豆腐。'},
+{t:'say', c:'xiwen', p:'stand', x:'我叫林吸蚊。这条巷子，还有这所学校的事——没有我不知道的。'},
+{t:'say', c:'xiwen', p:'smug', x:'明天放学，后楼梯间。带你见识见识，我的情报屋。'},
+{t:'choice', o:[
+  {x:'点头：明天见，搭档', goto:'xw1_ok'},
+  {x:'追问：你到底还藏着多少秘密？', add:{xwCross:1}, goto:'xw1_pry'}
+]},
+{t:'label', id:'xw1_pry'},
+{t:'say', c:'xiwen', p:'stand', x:'……情报屋的规矩：问得越多，付得越多。你，付得起吗？'},
+{t:'say', c:'jiahao', x:'（这丫头，防备心比刺猬还重。）'},
+{t:'jump', to:'xw1_next'},
+{t:'label', id:'xw1_ok'},
+{t:'say', c:'xiwen', p:'laugh', x:'算你识相。记住——你是我的人了。情报上的。'},
+{t:'label', id:'xw1_next'},
+{t:'scene', s:'stairwell'},
+{t:'nar', x:'第二天放学，后楼梯间。嘉豪推开门，当场看傻——这哪是秘密交易，这分明是个早市。'},
+{t:'say', c:'gaowan', p:'laugh', x:'老板！老规矩，谁的八卦最下饭，给我来一份！'},
+{t:'say', c:'ajian', p:'smile', x:'那个……我想买个消息。三楼那间教室，为什么总挂着「维修中」？'},
+{t:'say', c:'xiwen', p:'smug', x:'这个消息，贵。'},
+{t:'nar', x:'阿健咬着牙，付了两包辣条。替谁买的，不言而喻。'},
+{t:'say', c:'zizi', p:'smile', x:'我是来卖情报的！我看见秦始皇在操场埋东西！'},
+{t:'say', c:'xiwen', p:'stand', x:'那是她在练入土。下一个。'},
+{t:'nar', x:'队伍里，宋屙博排在最后。听见有人聊滑雪，他肉眼可见地蔫了下去。'},
+{t:'say', c:'likou', p:'smile', x:'（角落里默默记笔记）……购买时间，人流高峰，热门情报。都记下了。'},
+{t:'say', c:'xiwen', p:'stand', x:'（低声）看见那个人没？我迟早栽他手里。数据不会说谎——他也不会。'},
+{t:'say', c:'jiuge', p:'signature', x:'你这也叫情报？我一条直播，全校都知道！'},
+{t:'say', c:'xiwen', p:'smug', x:'所以你的叫新闻，我的叫情报。新闻免费，情报收费。你的事全校都知道，我的事——只有我知道。'},
+{t:'nar', x:'话音未落，窗户哐当一声——一个小子翻窗进来，落地还硬摆了个姿势。'},
+{t:'say', c:'didi', p:'guard', x:'谁是嘉豪？！'},
+{t:'say', c:'jiahao', x:'（举手）……我是。你哪位？'},
+{t:'say', c:'didi', p:'glare', x:'我是她弟弟！我警告你，离我姐远点！'},
+{t:'say', c:'xiwen', p:'stand', x:'哋哋，别闹。他是我新招的伙计。'},
+{t:'say', c:'didi', p:'glare', x:'……伙计也不行！！'},
+{t:'scene', s:'classroom'},
+{t:'nar', x:'—— 共通线 · 主线第一章《情报屋与 506》——'},
+{t:'nar', x:'第二天，全校广播：本校将举办荒野乱斗大赛，小组赛在校内打，决赛——文化祭当天，全校直播。'},
+{t:'nar', x:'当晚，九哥在直播里放了话。'},
+{t:'say', c:'jiuge', p:'signature', x:'咱们学校不是有个传说中的路人王，叫什么506？我看啊，是吹出来的。真有本事，文化祭决赛见——不敢露面，就是怂。'},
+{t:'nar', x:'弹幕起哄，这段直播传遍了全校。情报屋里，吸蚊盯着手机，脸越来越黑。'},
+{t:'say', c:'xiwen', p:'stand', x:'……嘉豪。那个506，是我。'},
+{t:'say', c:'jiahao', x:'啊？'},
+{t:'say', c:'xiwen', p:'stand', x:'这口气，我咽不下。但我不能露面——情报屋女王是游戏高手，传出去，我的人设就塌了。家里知道我天天打游戏，我也完了。'},
+{t:'say', c:'xiwen', p:'smug', x:'所以——你当队长，对外的。我以「临时外援·小蚊」的身份上场，帽子口罩全套。谁也不知道小蚊是谁。'},
+{t:'say', c:'didi', p:'guard', x:'想入队？先过考试！我出题，我姐执考——荒野乱斗，单挑！'},
+{t:'say', c:'xiwen', p:'smug', x:'（掏手机开房）先说好，我可不会放水。'},
+{t:'nar', x:'第一局：嘉豪被506跳脸，三分钟速通。'},
+{t:'say', c:'didi', p:'laugh', x:'菜！！'},
+{t:'nar', x:'第二局：嘉豪苟进毒圈，被吸蚊攒满大招，一波带走。'},
+{t:'say', c:'xiwen', p:'smug', x:'你躲的样子，倒挺熟练。'},
+{t:'nar', x:'第三局，决胜局。对面的雪莉绕后，一喷直冲艾德加——'},
+{t:'choice', o:[
+  {x:'操纵角色扑上去，替她挡下这一喷', goto:'xw1_block'},
+  {x:'自己苟住，活着才有输出', goto:'xw1_hide'}
+]},
+{t:'label', id:'xw1_hide'},
+{t:'nar', x:'嘉豪的角色缩回草里。下一秒，艾德加倒了。吸蚊放下手机，面无表情。'},
+{t:'say', c:'xiwen', p:'stand', x:'……没义气。入队的事，下次再说吧。'},
+{t:'say', c:'didi', p:'glare', x:'我就说他不行！'},
+{t:'jump', to:'xw_ch2'},
+{t:'label', id:'xw1_block'},
+{t:'nar', x:'嘉豪的角色扑了上去，替艾德加吃满了这一喷。两个人，一起倒在毒圈边上。'},
+{t:'say', c:'xiwen', p:'caught', x:'……你挡什么挡。'},
+{t:'say', c:'jiahao', x:'顺手。'},
+{t:'say', c:'xiwen', p:'stand', x:'菜，是菜了点。（顿了顿）……明天，来组队。'},
+{t:'say', c:'didi', p:'glare', x:'（掏出小本本，写写画画）哼，观察期！我盯着你呢！'},
+{t:'label', id:'xw_ch2'},
+{t:'scene', s:'alley'},
+{t:'nar', x:'—— 共通线 · 主线第二章《凑一队怪胎》——'},
+{t:'nar', x:'集训第一天散场。嘉豪送吸蚊到巷口，她的耳机里，漏出一段歌声。'},
+{t:'say', c:'jiahao', x:'这歌……《红绣花》？'},
+{t:'say', c:'xiwen', p:'stand', x:'你也知道？我最喜欢的歌手就是门尼。这首，是他最顶的。'},
+{t:'say', c:'jiahao', x:'……有品位。'},
+{t:'nar', x:'（喜欢门尼的人，能坏到哪去。这学妹，我护定了。）'},
+{t:'scene', s:'stairwell'},
+{t:'nar', x:'战队招募，情报屋全员试训。打法，即人设——'},
+{t:'say', c:'qin', p:'signature', x:'朕只玩坦克，只走直线。朕的字典里，没有后退！'},
+{t:'nar', x:'三十秒后，她被集火秒掉。'},
+{t:'say', c:'qin', p:'laugh', x:'朕这是——殉国。'},
+{t:'say', c:'gaowan', p:'laugh', x:'我打团先开录屏。输赢不重要，出片最重要！'},
+{t:'say', c:'likou', p:'smile', x:'（掏出一张表格）我统计了全校玩家的胜率。我们夺冠的概率是12%——值得赌。'},
+{t:'say', c:'zizi', p:'smile', x:'我玩辅助的。辅助，就是要专一——我全程只跟一个人。'},
+{t:'say', c:'song', p:'smile', x:'（蔫蔫地随手打了一局）……'},
+{t:'nar', x:'全场最高输出。宋屙博看着自己的手，愣住了。'},
+{t:'say', c:'song', p:'lookback', x:'……手感，还在。'},
+{t:'say', c:'tang', p:'smile', x:'我不上场。我给你们调设备——我调过的机子，胜率+3%。'},
+{t:'nar', x:'首发定为：嘉豪、吸蚊（小蚊）、宋屙博。其余人轮换后援。哋哋自封官方解说——没人封他，他自己拿着话筒就开始了。'},
+{t:'scene', s:'corridor'},
+{t:'nar', x:'集训间隙。阿给想在吸蚊面前耍帅，从兜里摸出一根烟，递了过去。'},
+{t:'say', c:'agei', p:'signature', x:'情报屋女王，来一根？提神的。'},
+{t:'nar', x:'烟刚到她手里，还没点——'},
+{t:'say', c:'didi', p:'glare', x:'你给我姐递什么呢？！'},
+{t:'say', c:'agei', p:'laugh', x:'等、等等！我就递个烟——哎哟！别打脸！'},
+{t:'nar', x:'阿给被一个初中生追着打，抱头鼠窜，毫无还手之力——他不敢真打小孩，只能跑。'},
+{t:'say', c:'xiwen', p:'stand', x:'（捏着那根没点的烟，叹气）……我情报费还没收呢。'},
+{t:'nar', x:'全校新增传说：哋哋，打阿给。阿给被罚当战队后勤，从此绕着初中部走。'},
+{t:'scene', s:'riverside'},
+{t:'nar', x:'连胜两场后，宋屙博状态回暖。休息时，他私下找到嘉豪，支支吾吾。'},
+{t:'say', c:'song', p:'smile', x:'最近……我老想起她在队里照顾大家的样子。我是不是……'},
+{t:'say', c:'jiahao', x:'打住。她是学妹，是要护着的人，不是你疗伤的药。'},
+{t:'say', c:'jiahao', x:'你再往下想——先过哋哋那关，再过警察那关。'},
+{t:'say', c:'song', p:'lookback', x:'……你说得对。我就是，唉。'},
+{t:'say', c:'jiahao', x:'走。季卡，我陪你续上。训练完，滑雪去。'},
+{t:'nar', x:'念头，掐灭。嘉豪的规矩，又救了一个人。'},
+{t:'scene', s:'classroom'},
+{t:'nar', x:'小组赛第一场，对手是美食社的「干饭队」。'},
+{t:'say', c:'didi', p:'laugh', x:'（解说）欢迎来到小组赛现场！干饭队三人正在讨论中午吃什么——他们掉线了！他们去抢食堂限定菜了！！'},
+{t:'nar', x:'嘉豪队，躺赢。'},
+{t:'nar', x:'第二场，对手是一年级新生队，有个操作离谱的小孩哥，一度把嘉豪队逼到绝境——'},
+{t:'say', c:'didi', p:'guard', x:'（解说）小蚊的艾德加还在蹲草！她动了——一波三杀！翻盘！！'},
+{t:'nar', x:'全场开始议论：那个小蚊，到底是谁？直播间里，九哥眯起了眼睛。'},
+{t:'say', c:'jiuge', p:'signature', x:'这个打法……我好像，在哪见过。'},
+{t:'choice', o:[
+  {x:'夸小蚊：打得漂亮', goto:'xw2_ok'},
+  {x:'当众喊她：506牛逼！', add:{xwCross:1}, goto:'xw2_shout'}
+]},
+{t:'label', id:'xw2_shout'},
+{t:'say', c:'xiwen', p:'stand', x:'（口罩都挡不住她的黑脸）……嘉豪。我的名字，你喊得挺顺口啊。'},
+{t:'say', c:'didi', p:'glare', x:'（掏出小本本）记上了。'},
+{t:'jump', to:'xw2_night'},
+{t:'label', id:'xw2_ok'},
+{t:'say', c:'xiwen', p:'smug', x:'（压低帽檐）……哼，基本操作。'},
+{t:'label', id:'xw2_night'},
+{t:'scene', s:'night'},
+{t:'choice', o:[
+  {x:'回宿舍，老实睡觉', goto:'xw2_sleep'},
+  {x:'半夜悄悄跟着她，看她去哪', add:{xwCross:1}, goto:'xw2_stalk'}
+]},
+{t:'label', id:'xw2_stalk'},
+{t:'nar', x:'嘉豪刚跟出巷子口——'},
+{t:'say', c:'didi', p:'glare', x:'（从电线杆后面转出来，举着小本本）我就知道！大半夜跟踪我姐——记上了！'},
+{t:'say', c:'jiahao', x:'（这小子，比情报屋还像情报屋。）'},
+{t:'jump', to:'xw2_gate'},
+{t:'label', id:'xw2_sleep'},
+{t:'nar', x:'嘉豪睡了个好觉。明天，还有硬仗。'},
+{t:'label', id:'xw2_gate'},
+{t:'if', flagMin:{xwCross:2}, to:'xw_warn', elseTo:'xw_ch3'},
+{t:'label', id:'xw_warn'},
+{t:'scene', s:'alley'},
+{t:'say', c:'xiwen', p:'stand', x:'嘉豪。有些话，我只说一遍。'},
+{t:'say', c:'xiwen', p:'stand', x:'帮忙，和烦人，是两码事。你最近，有点过界了。'},
+{t:'say', c:'didi', p:'glare', x:'（探头）我都记着呢！'},
+{t:'fx', set:{xwWarned:1}},
+{t:'jump', to:'xw_ch3'},
+{t:'label', id:'xw_ch3'},
+{t:'scene', s:'festival'},
+{t:'nar', x:'—— 共通线 · 主线第三章《文化祭决战》——'},
+{t:'nar', x:'半决赛，对手是教职工联队。老师们操作一般，但全是人生经验。'},
+{t:'say', c:'teacher', x:'（推眼镜）你们的走位，我教了二十年书，一看便知。'},
+{t:'nar', x:'嘉豪队被预判得节节败退。最后关头，秦始皇替补上场——'},
+{t:'say', c:'qin', p:'signature', x:'朕来了！都让开——朕的字典里没有后退！！'},
+{t:'nar', x:'无脑冲锋，搅乱阵脚。宋屙博趁乱收割——险胜！'},
+{t:'say', c:'guard', x:'（教职工联队替补，赛后点评）现在的年轻人，打游戏跟打仗似的。'},
+{t:'scene', s:'alley'},
+{t:'nar', x:'决战前夜，后巷。吸蚊请嘉豪吃臭豆腐，难得正经。'},
+{t:'say', c:'xiwen', p:'stand', x:'明天要是输了，小蚊就退役。506这个名字，也别再提了。'},
+{t:'choice', o:[
+  {x:'输不了。有我在前面挡着呢', goto:'xw3_ok'},
+  {x:'逗她：明天全校就知道你是506了', add:{xwCross:1}, goto:'xw3_crosscheck'}
+]},
+{t:'label', id:'xw3_crosscheck'},
+{t:'if', flagMin:{xwWarned:1}, to:'xw_bad_lead', elseTo:'xw3_crosswarn'},
+{t:'label', id:'xw3_crosswarn'},
+{t:'say', c:'xiwen', p:'stand', x:'……嘉豪。帮忙，和烦人，是两码事。这话，我只说一遍。'},
+{t:'say', c:'didi', p:'glare', x:'（从摊子后面探头）记上了！'},
+{t:'fx', set:{xwWarned:1}},
+{t:'jump', to:'xw3_final'},
+{t:'label', id:'xw3_ok'},
+{t:'say', c:'xiwen', p:'laugh', x:'……行。就冲你这句话，明天，我请你吃两块。'},
+{t:'label', id:'xw3_final'},
+{t:'scene', s:'festival'},
+{t:'nar', x:'文化祭，决赛日。对手——九哥的头条战队，全员直播上场，弹幕拉满。'},
+{t:'say', c:'didi', p:'guard', x:'（抢过主持话筒）全校注意！这里是官方解说哋哋！本台立场鲜明：小蚊必胜！！'},
+{t:'nar', x:'前两局，一胜一负。决胜局——'},
+{t:'nar', x:'九哥队看穿了小蚊就是核心，全员集火。艾德加残血，被逼进死角。对面的雪莉绕后，一喷——'},
+{t:'nar', x:'嘉豪的角色，扑了上去。替艾德加，吃满了这一喷。'},
+{t:'say', c:'didi', p:'laugh', x:'（解说，破音）挡下来了！！队长替小蚊挡下来了！！'},
+{t:'nar', x:'艾德加反手大招，收割全场。翻盘——夺冠！'},
+{t:'say', c:'jiuge', p:'lookback', x:'（摘下耳机，盯着小蚊看了半天）……行。506，是真的。'},
+{t:'nar', x:'当晚，九哥把直播间标题改成了：《506，是真的》。'},
+{t:'nar', x:'小蚊自始至终没有摘口罩。除了嘉豪、哋哋——和屏幕前的你，没人知道506是谁。'},
+{t:'scene', s:'alley'},
+{t:'nar', x:'事后，后巷。吸蚊请嘉豪吃臭豆腐——破天荒坐在了摊子的正中间。以前，她只坐角落。'},
+{t:'say', c:'xiwen', p:'laugh', x:'决赛那一挡……和考试那次一样。挺帅的。'},
+{t:'say', c:'jiahao', x:'帅吧。'},
+{t:'say', c:'xiwen', p:'smug', x:'就一点。'},
+{t:'nar', x:'哋哋在旁边，低头往小本本上写写画画。不给任何人看。'},
+{t:'label', id:'xw_ch4'},
+{t:'scene', s:'library'},
+{t:'nar', x:'—— 共通线 · 尾声《备考》——'},
+{t:'nar', x:'大赛落幕，日子回到日常。情报屋照常开张，门口多了一块牌子：「小蚊是谁，别问」。'},
+{t:'nar', x:'时近考试季。吸蚊开始收摊读书——朋友们轮流陪她备考。'},
+{t:'say', c:'likou', p:'smile', x:'座位我占好了。按数据，这个位置的通过率最高。'},
+{t:'say', c:'gaowan', p:'laugh', x:'单词我帮你编成梗了。背不下来，算我的。'},
+{t:'say', c:'didi', p:'stand', x:'（在旁边的座位上安安静静写作业）……谁吵我姐学习，我记谁。'},
+{t:'nar', x:'备考冲刺期，她把手机塞进嘉豪手里。'},
+{t:'say', c:'xiwen', p:'stand', x:'替我保管。506，封印了。考完再还我——敢替我上线，你就完了。'},
+{t:'say', c:'jiahao', x:'放心。等你考完，咱们三排。'},
+{t:'label', id:'xw_final'},
+{t:'nar', x:'考试季的最后一个傍晚。情报屋的门口，吸蚊回头看着嘉豪。'},
+{t:'choice', o:[
+  {x:'陪吸蚊走完这一程', goto:'xw_good'},
+  {x:'去情报屋打听大家的事（选择攻略对象）', goto:'xw_toroute'},
+  {x:'对吸蚊说：其实我对你……', goto:'xw_confess_check'}
+]},
+{t:'label', id:'xw_confess_check'},
+{t:'if', flagMin:{xwConfess:1}, to:'xw_bad_lead', elseTo:'xw_confess1'},
+{t:'label', id:'xw_confess1'},
+{t:'say', c:'xiwen', p:'stand', x:'打住。'},
+{t:'say', c:'xiwen', p:'stand', x:'学妹是护的，不是追的。这话，我只说一遍。'},
+{t:'say', c:'didi', p:'glare', x:'（从门后探头）记上了！'},
+{t:'fx', set:{xwConfess:1}},
+{t:'fx', add:{xwCross:1}},
+{t:'jump', to:'xw_final'},
+{t:'label', id:'xw_toroute'},
+{t:'route'},
+{t:'label', id:'xw_good'},
+{t:'end', id:'common_good', c:'xiwen', p:'laugh', title:'共通线 · 好结局「时巴码大学」', x:'吸蚊在朋友们的陪伴下努力备考。\n占座的、送饭的、管纪律的，还有把她手机锁在抽屉里的那个人。\n合格通知到的那天，情报屋全员在场。\n——她考上了时巴码大学。'},
+{t:'label', id:'xw_bad_lead'},
+{t:'scene', s:'alley'},
+{t:'nar', x:'后巷。她后退了一步，掏出手机。'},
+{t:'say', c:'xiwen', p:'stand', x:'你再这样，我报警了。'},
+{t:'nar', x:'嘉豪没当真。她真的拨了110。'},
+{t:'nar', x:'警笛声，由远及近。'},
+{t:'jump', to:'xw_bad'},
+{t:'label', id:'xw_bad'},
+{t:'end', id:'common_bad', c:'didi', p:'glare', title:'共通线 · 坏结局「进去了」', x:'嘉豪骚扰吸蚊过了头。吸蚊报了警。\n情报屋的规矩第一条：卖情报的，不卖自己。\n第二条：学妹是护的，不是追的。\n——嘉豪，进去了。'},
+
 ];
 </script>
 
