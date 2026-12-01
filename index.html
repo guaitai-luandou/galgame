@@ -232,12 +232,13 @@ const CHARS = {
   didi:   { name:'哋哋',   color:'#3f8fd9', pitch:290, speed:24, beepEvery:2, img:'didi',  ext:'png', defPose:'stand' },
 };
 const ROUTES = [
-  { key:'song',  open:true }, { key:'qin',   open:true }, { key:'jiuge', open:true },
+  { key:'xiwen', open:true, tag:'主线' }, { key:'song',  open:true }, { key:'qin',   open:true }, { key:'jiuge', open:true },
   { key:'tang',  open:true }, { key:'zizi',  open:true }, { key:'gaowan', open:true },
   { key:'agei',  open:true }, { key:'likou', open:true }, { key:'ajian', open:true },
 ];
 /* 个人线元数据：入口 label 与结局 id（选人/章节/标题共用） */
 const ROUTE_META = {
+  xiwen:  { label:'xw_ch1', endings:['common_good','common_bad'] },
   gaowan: { label:'gw_ch1', endings:['gaowan_good','gaowan_normal','gaowan_bad'] },
   agei:   { label:'ag_ch1', endings:['agei_good','agei_normal','agei_bad'] },
   likou:  { label:'lk_ch1', endings:['likou_good','likou_normal','likou_bad'] },
@@ -250,6 +251,7 @@ const ROUTE_META = {
 };
 /* 各线自有 flag（进入路线时按基线快照清零重计） */
 const ROUTE_FLAGKEYS = {
+  xiwen: ['xwCross','xwWarned','xwConfess'],
   agei:  ['agAccomplice','agFace','agNote','agAvoid','agSecret','agPhoto','agBlunt','agNudge','agRetreat','agHonest','agUse','agCover','agChip','agReformed','agFinalA'],
   likou: ['lkDaiDa','lkStand','lkEqual','lkHalf','lkSub','lkHint','lkTruth','lkStandFinal','lkMuddle','lkJieDao','lkNewMaster','lkClimax','lkFinalA'],
   ajian: ['ajAsk','ajTarget','ajStand','ajChase','ajSee','ajSeat','ajSpeak','ajUse','ajForce','ajDone','ajNoSmile','ajFinalA'],
@@ -652,14 +654,14 @@ function openRoute(){
     let status = r.open ? '开始攻略 ▸' : '敬请期待';
     if (r.open && ROUTE_META[r.key]){
       const got = ROUTE_META[r.key].endings.filter(id => endings[id]).length;
-      status = '已解锁结局 ' + got + '/3';
+      status = '已解锁结局 ' + got + '/' + ROUTE_META[r.key].endings.length;
     }
-    card.innerHTML = '<img src="assets/' + c.img + '-smile.jpg" alt=""><div class="rn">' + c.name + '</div><div class="rs">' + status + '</div>';
+    card.innerHTML = '<img src="assets/' + c.img + '-' + (c.defPose || 'smile') + '.' + (c.ext || 'jpg') + '" alt=""><div class="rn">' + c.name + (r.tag ? ' · ' + r.tag : '') + '</div><div class="rs">' + status + '</div>';
     card.onclick = () => {
       if (!r.open){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); toast('「' + c.name + '」线还没开放，敬请期待'); return; }
       $('routeScreen').classList.remove('on'); routeOpen = false;
       if (r.key === 'gaowan' && S.flags.gwBaseAff !== undefined){ S.aff.gaowan = S.flags.gwBaseAff; S.flags.banter = S.flags.gwBaseBanter; delete S.flags.cheat; }
-      if (BASEFLAG[r.key]) resetRoute(r.key);
+      if (BASEFLAG[r.key] || ROUTE_FLAGKEYS[r.key]) resetRoute(r.key);
       run(LABELS[ROUTE_META[r.key].label]);
     };
     grid.appendChild(card);
@@ -675,7 +677,7 @@ function openRoute(){
    音乐开关（bgm.on）关着时不播语音、横幅照常显示；播放被浏览器拦截则静默跳过。 */
 let CLEAR_VOICE_SRC = 'assets/clear-voice.mp3';
 const CLEAR_LINE = '恭喜你成功攻略了，现在你可以截图去找木一领取奖励了';
-const GOOD_ENDING_IDS = new Set(Object.keys(ROUTE_META).map(k => ROUTE_META[k].endings[0]));
+const GOOD_ENDING_IDS = new Set(Object.keys(ROUTE_META).filter(k => k !== 'xiwen').map(k => ROUTE_META[k].endings[0]));
 let clearAudioEl = null, clearBannerTimer = null, justLoadedSave = false;
 function playClearVoice(){
   const b = $('clearBanner');
@@ -714,7 +716,7 @@ function refreshTitleInfo(){
   Object.keys(ROUTE_META).forEach(k => {
     const got = ROUTE_META[k].endings.filter(id => e[id]).length;
     if (got > 0) any = true;
-    parts.push(CHARS[k].name + '线 ' + got + '/3');
+    parts.push(CHARS[k].name + '线 ' + got + '/' + ROUTE_META[k].endings.length);
   });
   $('endingsInfo').innerHTML = (any ? '已解锁结局：' + parts.join(' · ') + '<br>' : '')
     + '九条线全开放：宋屙博 / 秦始皇 / 九哥 / 糖饼 / 子子 / 高玩 / 阿给 / 里扣 / 阿健（各 3 个结局）';
@@ -755,10 +757,10 @@ const CHAPTER_DEFS = [
   { id:'sb_ch1', name:'宋屙博线 · 第一章' },
   { id:'sb_ch2', name:'宋屙博线 · 第二章' },
   { id:'sb_ch3', name:'宋屙博线 · 第三章' },
-  { id:'xw_ch1', name:'共通线 · 情报屋与506' },
-  { id:'xw_ch2', name:'共通线 · 凑一队怪胎' },
-  { id:'xw_ch3', name:'共通线 · 文化祭决战' },
-  { id:'xw_ch4', name:'共通线 · 备考' },
+  { id:'xw_ch1', name:'吸蚊线 · 情报屋与506' },
+  { id:'xw_ch2', name:'吸蚊线 · 凑一队怪胎' },
+  { id:'xw_ch3', name:'吸蚊线 · 文化祭决战' },
+  { id:'xw_ch4', name:'吸蚊线 · 备考' },
   { id:'start',  name:'共通线' },
 ];
 let lastAutoChapter = null;
@@ -940,10 +942,10 @@ const CHAPTERS = [
   { g:'common', label:'jiuge_end', name:'共通线 · 高玩登场',   desc:'活动室的学姐' },
   { g:'common', label:'gwmeet_end',name:'共通线 · 里扣',       desc:'图书馆的文弱书生' },
   { g:'common', label:'likou_end', name:'共通线 · 车站',       desc:'开学第一周的 flag' },
-  { g:'common', label:'xw_ch1',    name:'共通线 · 情报屋与506', desc:'《506 必须出道》其一' },
-  { g:'common', label:'xw_ch2',    name:'共通线 · 凑一队怪胎', desc:'《506 必须出道》其二' },
-  { g:'common', label:'xw_ch3',    name:'共通线 · 文化祭决战', desc:'《506 必须出道》其三' },
-  { g:'common', label:'xw_ch4',    name:'共通线 · 备考',       desc:'时巴码大学' },
+  { g:'xiwen',  label:'xw_ch1',    name:'吸蚊线 · 情报屋与506', desc:'《506 必须出道》其一' },
+  { g:'xiwen',  label:'xw_ch2',    name:'吸蚊线 · 凑一队怪胎', desc:'《506 必须出道》其二' },
+  { g:'xiwen',  label:'xw_ch3',    name:'吸蚊线 · 文化祭决战', desc:'《506 必须出道》其三' },
+  { g:'xiwen',  label:'xw_ch4',    name:'吸蚊线 · 备考',       desc:'时巴码大学' },
   { g:'common', label:'@route',    name:'选人界面',            desc:'这学期，追谁？' },
   { g:'gaowan', label:'gw_ch1', name:'高玩线 · 第一章', desc:'《学姐的玩具》', gw:{ aff:1 } },
   { g:'gaowan', label:'gw_ch2', name:'高玩线 · 第二章', desc:'《接梗特训》', gw:{ aff:3 } },
@@ -987,6 +989,7 @@ const CHAPTERS = [
 ];
 const CHAPTER_GROUPS = [
   { k:'common', name:'共通线' },
+  { k:'xiwen',  name:'吸蚊线' },
   { k:'gaowan', name:'高玩线' },
   { k:'agei',   name:'阿给线' },
   { k:'likou',  name:'里扣线' },
@@ -1370,7 +1373,7 @@ const SCRIPT = [
 {t:'say', c:'jiahao', x:'但是。'},
 {t:'say', c:'jiahao', p:'lookback', x:'我嘉豪今天立个flag：这学期，我必须谈上恋爱。'},
 {t:'say', c:'jiahao', p:'lookback', x:'九个人。总有一个，是我的菜。'},
-{t:'jump', to:'xw_ch1'},
+{t:'route'},
 {t:'label', id:'gw_ch1'},
 {t:'scene', s:'activity'},
 {t:'nar', x:'—— 高玩线 · 第一章《学姐的玩具》——'},
@@ -5033,7 +5036,7 @@ const SCRIPT = [
 {t:'say', c:'xiwen', p:'stand', x:'哋哋，别闹。他是我新招的伙计。'},
 {t:'say', c:'didi', p:'glare', x:'……伙计也不行！！'},
 {t:'scene', s:'classroom'},
-{t:'nar', x:'—— 共通线 · 主线第一章《情报屋与 506》——'},
+{t:'nar', x:'—— 吸蚊线 · 第一章《情报屋与 506》——'},
 {t:'nar', x:'第二天，全校广播：本校将举办荒野乱斗大赛，小组赛在校内打，决赛——文化祭当天，全校直播。'},
 {t:'nar', x:'当晚，九哥在直播里放了话。'},
 {t:'say', c:'jiuge', p:'signature', x:'咱们学校不是有个传说中的路人王，叫什么506？我看啊，是吹出来的。真有本事，文化祭决赛见——不敢露面，就是怂。'},
@@ -5066,7 +5069,7 @@ const SCRIPT = [
 {t:'say', c:'didi', p:'glare', x:'（掏出小本本，写写画画）哼，观察期！我盯着你呢！'},
 {t:'label', id:'xw_ch2'},
 {t:'scene', s:'alley'},
-{t:'nar', x:'—— 共通线 · 主线第二章《凑一队怪胎》——'},
+{t:'nar', x:'—— 吸蚊线 · 第二章《凑一队怪胎》——'},
 {t:'nar', x:'集训第一天散场。嘉豪送吸蚊到巷口，她的耳机里，漏出一段歌声。'},
 {t:'say', c:'jiahao', x:'这歌……《红绣花》？'},
 {t:'say', c:'xiwen', p:'stand', x:'你也知道？我最喜欢的歌手就是门尼。这首，是他最顶的。'},
@@ -5144,7 +5147,7 @@ const SCRIPT = [
 {t:'jump', to:'xw_ch3'},
 {t:'label', id:'xw_ch3'},
 {t:'scene', s:'festival'},
-{t:'nar', x:'—— 共通线 · 主线第三章《文化祭决战》——'},
+{t:'nar', x:'—— 吸蚊线 · 第三章《文化祭决战》——'},
 {t:'nar', x:'半决赛，对手是教职工联队。老师们操作一般，但全是人生经验。'},
 {t:'say', c:'teacher', x:'（推眼镜）你们的走位，我教了二十年书，一看便知。'},
 {t:'nar', x:'嘉豪队被预判得节节败退。最后关头，秦始皇替补上场——'},
@@ -5187,7 +5190,7 @@ const SCRIPT = [
 {t:'nar', x:'哋哋在旁边，低头往小本本上写写画画。不给任何人看。'},
 {t:'label', id:'xw_ch4'},
 {t:'scene', s:'library'},
-{t:'nar', x:'—— 共通线 · 尾声《备考》——'},
+{t:'nar', x:'—— 吸蚊线 · 尾声《备考》——'},
 {t:'nar', x:'大赛落幕，日子回到日常。情报屋照常开张，门口多了一块牌子：「小蚊是谁，别问」。'},
 {t:'nar', x:'时近考试季。吸蚊开始收摊读书——朋友们轮流陪她备考。'},
 {t:'say', c:'likou', p:'smile', x:'座位我占好了。按数据，这个位置的通过率最高。'},
@@ -5215,7 +5218,7 @@ const SCRIPT = [
 {t:'label', id:'xw_toroute'},
 {t:'route'},
 {t:'label', id:'xw_good'},
-{t:'end', id:'common_good', c:'xiwen', p:'laugh', title:'共通线 · 好结局「时巴码大学」', x:'吸蚊在朋友们的陪伴下努力备考。\n占座的、送饭的、管纪律的，还有把她手机锁在抽屉里的那个人。\n合格通知到的那天，情报屋全员在场。\n——她考上了时巴码大学。'},
+{t:'end', id:'common_good', c:'xiwen', p:'laugh', title:'吸蚊线 · 好结局「时巴码大学」', x:'吸蚊在朋友们的陪伴下努力备考。\n占座的、送饭的、管纪律的，还有把她手机锁在抽屉里的那个人。\n合格通知到的那天，情报屋全员在场。\n——她考上了时巴码大学。'},
 {t:'label', id:'xw_bad_lead'},
 {t:'scene', s:'alley'},
 {t:'nar', x:'后巷。她后退了一步，掏出手机。'},
@@ -5224,7 +5227,7 @@ const SCRIPT = [
 {t:'nar', x:'警笛声，由远及近。'},
 {t:'jump', to:'xw_bad'},
 {t:'label', id:'xw_bad'},
-{t:'end', id:'common_bad', c:'didi', p:'glare', title:'共通线 · 坏结局「进去了」', x:'嘉豪骚扰吸蚊过了头。吸蚊报了警。\n情报屋的规矩第一条：卖情报的，不卖自己。\n第二条：学妹是护的，不是追的。\n——嘉豪，进去了。'},
+{t:'end', id:'common_bad', c:'didi', p:'glare', title:'吸蚊线 · 坏结局「进去了」', x:'嘉豪骚扰吸蚊过了头。吸蚊报了警。\n情报屋的规矩第一条：卖情报的，不卖自己。\n第二条：学妹是护的，不是追的。\n——嘉豪，进去了。'},
 
 ];
 </script>
